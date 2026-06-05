@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Intelligence AI Dashboard - Abdullah Mahmoud Soliman</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .hero {
+            background: #0f172a;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .hero h2 {
+            margin: 10px 0 5px 0;
+            font-size: 18px;
+            font-weight: normal;
+            color: #cbd5e1;
+        }
+        .hero p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .profile-card {
+            text-align: center;
+        }
+        .profile-card img {
+            max-width: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .profile-card h2 {
+            margin: 15px 0 5px 0;
+            font-size: 20px;
+        }
+        .profile-card p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #0f172a;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #475569;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #334155;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: #f8fafc;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: #e2e8f0;
+            color: #64748b;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background: #cbd5e1;
+        }
+        .result-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-right: 4px solid #0f172a;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Business Intelligence AI Dashboard</h1>
+        <h2>Developed by Abdullah Mahmoud Soliman</h2>
+        <p>AI-powered business analytics platform for SMEs</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- كارت الملف الشخصي -->
+        <div class="card profile-card">
+            <!-- استبدل src برابط صورتك الحقيقي أو الكود المشفر ليظهر كما في image.png -->
+            <img src="your-image-base64-here" alt="عبدالله محمود سليمان">
+            <h2>عبدالله محمود سليمان</h2>
+            <p>Business Student & Project Developer</p>
+        </div>
+
+        <!-- كارت نبذة عن المشروع -->
+        <div class="card">
+            <h2>نبذة عن المشروع</h2>
+            <p>
+                نظام ذكي لتحليل الأداء المالي والتشغيلي للشركات الصغيرة والمتوسطة. يقوم بتحليل الإيرادات والمصروفات والعملاء، ثم استخراج مؤشرات الأداء وتقديم توصيات إدارية وتوقعات نمو لدعم اتخاذ القرار.
+            </p>
+        </div>
+
+        <!-- كارت جرب النظام (المعادلة الحسابية والمدخلات) -->
+        <div class="card">
+            <h2>جرب النظام</h2>
+            
+            <div class="form-group">
+                <label for="revenues">الإيرادات</label>
+                <input type="number" id="revenues" placeholder="أدخل إجمالي الإيرادات">
+            </div>
+
+            <div class="form-group">
+                <label for="expenses">المصروفات</label>
+                <input type="number" id="expenses" placeholder="أدخل إجمالي المصروفات">
+            </div>
+
+            <div class="form-group">
+                <label for="customers">عدد العملاء</label>
+                <input type="number" id="customers" placeholder="أدخل عدد العملاء">
+            </div>
+
+            <button class="btn-submit" onclick="calculateDashboard()">تحليل</button>
+
+            <!-- صندوق ظهور النتائج الحسابية والذكية -->
+            <div id="result" class="result-box"></div>
+        </div>
+
+    </div>
+
+    <!-- العمليات الحسابية والذكاء الاصطناعي الخاص باللوحة -->
+    <script>
+        function calculateDashboard() {
+            var rev = parseFloat(document.getElementById('revenues').value) || 0;
+            var exp = parseFloat(document.getElementById('expenses').value) || 0;
+            var cust = parseFloat(document.getElementById('customers').value) || 0;
+
+            if(rev === 0 && exp === 0 && cust === 0) {
+                alert('الرجاء إدخال البيانات للتحليل');
+                return;
+            }
+
+            // المعادلات الحسابية الأساسية
+            var netProfit = rev - exp;
+            var profitMargin = rev > 0 ? ((netProfit / rev) * 100).toFixed(1) : 0;
+            var arpu = cust > 0 ? (rev / cust).toFixed(1) : 0; // متوسط العائد لكل عميل
+
+            var status = netProfit >= 0 ? "صافي ربح إيجابي" : "صافي خسارة";
+            var recommendation = "";
+
+            // ذكاء النظام في تقديم التوصيات بناءً على المعادلات الحسابية
+            if (netProfit < 0) {
+                recommendation = "تنبيه: المصروفات تتخطى الإيرادات. يُنصح بمراجعة التكاليف التشغيلية فوراً وتقليل الهدر.";
+            } else if (profitMargin < 20) {
+                recommendation = "أداء مستقر، ولكن هامش الربح ضئيل (" + profitMargin + "%). حاول رفع كفاءة التسعير أو تقليل المصاريف الثابتة.";
+            } else {
+                recommendation = "أداء مالي ممتاز! هامش الربح قوي. يُنصح باستثمار جزء من الأرباح في حملات تسويقية لجذب عملاء جدد وتوسيع النشاط.";
+            }
+
+            // عرض النتيجة للمستخدم في قسم "جرب النظام" كما يظهر بالملف المكتمل
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3>نتائج التحليل المالي:</h3>
+                <p><strong>صافي الربح/الخسارة:</strong> ${netProfit} ريال / جنيه</p>
+                <p><strong>هامش الربح الإجمالي:</strong> ${profitMargin}%</p>
+                <p><strong>متوسط العائد لكل عميل (ARPU):</strong> ${arpu}</p>
+                <p><strong>حالة المنشأة:</strong> ${status}</p>
+                <p><strong>التوصية الذكية:</strong> ${recommendation}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
